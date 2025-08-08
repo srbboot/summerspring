@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0/EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.thc.summerspring.mapper.NoticeMapper">
+
+    <select id="detail" parameterType="hashMap" resultType="com.thc.summerspring.dto.NoticeDto$DetailResDto">
+        SELECT notice.id
+             , notice.deleted
+             , notice.created_at as createdAt
+             , notice.modified_at as modifiedAt
+             , notice.title
+             , notice.content
+             , notice.author_id AS authorId
+             , user.name AS authorName
+        FROM notice
+        LEFT JOIN user ON notice.author_id = user.id
+        WHERE notice.id = #{id}
+    </select>
+
+    <select id="list" parameterType="hashMap" resultType="com.thc.summerspring.dto.NoticeDto$DetailResDto">
+        SELECT notice.id
+        FROM notice
+        WHERE notice.id is not NULL
+        <if test = "deleted != null and deleted !=''">AND notice.deleted = #{deleted}</if>
+<!--        <if test = "sdate != null and sdate !=''">AND notice.created_at >= CONCAT(#{sdate}, ' 00:00:00.000000')</if>-->
+<!--        <if test = "fdate != null and fdate !=''">AND CONCAT(#{fdate}, ' 23:59:59.999999') >= notice.created_at</if>-->
+        <if test = "title != null and title !=''">AND notice.title LIKE CONCAT('%', #{title}, '%')</if>
+    </select>
+
+</mapper>

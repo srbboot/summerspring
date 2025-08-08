@@ -1,0 +1,31 @@
+전형적인 레이어드 아키텍처(Spring + MyBatis/JPA) 기반 프로젝트에서 기능 하나를 완성할 때의 순서 예시
+
+1. 환경설정 준비
+build.gradle, application.yaml
+MyBatisConfig, mapper.xml, 
+@EnableJpaAuditing 추가(@SpringBootApplication 어노테이션이 있는 클래스에 추가)
+
+2. DB 설계
+ERD/테이블 설계, Domain(Entity) 클래스 작성 (of, toCreateResDto)
+
+3. Mapper / Repository (DAO)
+MyBatis: Mapper 인터페이스, XML
+JPA: public interface oooRepository extends JpaRepository<(domain 클래스 명), (entity id값의 자료형)> {}
+
+4. DTO 정의
+Request / Response 용 DTO 설계 (toEntity)
+
+5. Service 인터페이스 & 구현체
+
+6. (Page)Controller & RestController
+
+7. View / 클라이언트 연동
+Thymeleaf 템플릿 (HTML + JS),
+Fetch API / Postman 등으로 동작 확인
+
+8. 테스트 & 배포 준비
+단위 테스트 / 통합 테스트,
+// 프로파일별 설정 (dev / prod) 분리
+문서화: API 스펙, ERD, 빌드·배포 가이드 작성
+
+

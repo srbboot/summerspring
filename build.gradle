@@ -1,0 +1,57 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.3'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.thc'
+version = '0.0.1-SNAPSHOT'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(17)
+	}
+}
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	/* 기본 의존성 */
+	// REST API와 MVC 웹 개발 구현에 필요
+	// 어노테이션(@Controller, @RestController, @RequestMapping, @GetMapping, @PostMapping 등)과 내장 톰캣 서버 제공
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	// Thymeleaft 사용, HTML 렌터링, 자연스러운 HTML 문법 유지하며 동적으로 데이터 바인딩
+	implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+	// JPA 기반 리포지토리 추상화 제공, 복잡한 DAO 구현 없이 인터페이스로 기능 사용
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	// lombok 어노테이션 제공
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	// 자동 재시작, 브라우저 라이브 리로드
+	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	/**//* 추가... *//**/
+	// Gradle(빌드 툴)에서 MySQL 공식 JDBC 드라이버 라이브러리를 런타임 시점에 사용
+	// (application.yaml에서 driver-class-name: com.mysql.cj.jdbc.Driver 부분 에러 해결)
+	// com.mysql:mysql-connector-j : MySQL 서버와 통신하기 위한 자바용 드라이버 패키지
+	runtimeOnly 'com.mysql:mysql-connector-j'
+
+	//mybatis 사용
+	implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.4'
+	/**//**//**//**//**//**//**//**//**//**/
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
