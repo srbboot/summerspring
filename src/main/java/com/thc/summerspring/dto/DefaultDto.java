@@ -5,18 +5,34 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.SuperBuilder;
+import org.springframework.beans.BeanUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 public class DefaultDto {
 
+    @SuperBuilder
+    @Getter
+    @Setter
+    @AllArgsConstructor
+    @NoArgsConstructor
+    public static class BaseDto {
+        String empty; // 이게 없으면 빌더가 잘 안되어요 ㅠㅠ
+        public BaseDto afterBuild(BaseDto param) {
+            //param => reqDto 를 넣어주면!!
+            BeanUtils.copyProperties(param, this);
+            //this 인 서비스 디티오를 돌려줍니다! 안에 있는 모든 필드값 카피도 해줍니다!
+            return this;
+        }
+    }
+
     @AllArgsConstructor
     @NoArgsConstructor
     @Getter
     @Setter
     @SuperBuilder
-    public static class CreateReqDto {
+    public static class CreateReqDto extends BaseDto {
         private Boolean deleted;
     }
 
@@ -34,7 +50,7 @@ public class DefaultDto {
     @Getter
     @Setter
     @SuperBuilder
-    public static class UpdateReqDto {
+    public static class UpdateReqDto extends BaseDto {
         private Long id;
         private Boolean deleted;
     }
@@ -44,7 +60,7 @@ public class DefaultDto {
     @Getter
     @Setter
     @SuperBuilder
-    public static class DeletesReqDto {
+    public static class DeletesReqDto extends BaseDto {
         private List<Long> ids;
     }
 

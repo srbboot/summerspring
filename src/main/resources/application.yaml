@@ -32,3 +32,19 @@ logging:
   level:
     org.hibernate.SQL: debug
     org.hibernate.type.descriptor.sql: trace
+    org:
+      springframework:
+        security=DEBUG:
+
+external:
+  jwt:
+    tokenSecretKey: 62788659ce959ee30ee065a38a24626b9119c4baee2adb4f7b563f5a18ef4d5a9101b6d712390c31c2474be03cf863ae490b547a27942c19d3e90ef8ea03bfc3
+    tokenPrefix: "Bearer " # 토큰 앞에 붙일 접두사
+    accessKey: "Authorization" # Access Token을 담을 HTTP 헤더 이름
+    accessTokenExpirationTime: 600000 # Access Token 만료 시간 (10분, 밀리초 단위)
+    refreshKey: "RefreshToken" # Refresh Token을 담을 HTTP 헤더 이름
+    refreshTokenExpirationTime: 864000000 # Refresh Token 만료 시간 (10일, 밀리초 단위)
+    # ????? ??? ??????? ???? refreshTokenExpirationDate: 120
+    # 1000 * 60 * 60 * 24 * 7 = 604800000 1?
+    # 1000 * 60 * 60 * 24 * 7 * 4 = 1209600000 2?
+    # 1000 * 60 * 30 = 1800000 30?

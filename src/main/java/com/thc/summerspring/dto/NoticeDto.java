@@ -56,4 +56,23 @@ public class NoticeDto {
         private String title;
     }
 
+    /*ServDto*/
+    @NoArgsConstructor @AllArgsConstructor @SuperBuilder @Getter @Setter
+    public static class CreateServDto extends NoticeDto.CreateReqDto {
+        Long reqUserId;
+        Boolean isAdmin;
+
+        public Notice toEntity() {return Notice.of(getTitle(), getContent(), getAuthorId());}
+    }
+    @NoArgsConstructor @AllArgsConstructor @SuperBuilder @Getter @Setter
+    public static class UpdateServDto extends NoticeDto.UpdateReqDto {
+        Long reqUserId;
+        Boolean isAdmin;
+    }
+    @NoArgsConstructor @AllArgsConstructor @SuperBuilder @Getter @Setter
+    public static class ListServDto extends NoticeDto.ListReqDto {
+        Long reqUserId;
+        Boolean isAdmin;
+    }
+
 }

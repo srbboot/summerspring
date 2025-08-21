@@ -8,7 +8,7 @@
              , user.created_at as createdAt
              , user.modified_at as modifiedAt
              , user.name
-             , user.user_id as userId
+             , user.username
              , user.password
         FROM user
         WHERE user.id = #{id}
