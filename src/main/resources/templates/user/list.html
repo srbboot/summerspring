@@ -16,6 +16,18 @@ list
 </button>
 
 <script>
+    const ACCESS_TOKEN_KEY = "accessToken";
+
+    // 모든 AJAX 요청에 토큰을 자동으로 추가하는 설정
+    $.ajaxSetup({
+        beforeSend: function (xhr) {
+            const accessToken = sessionStorage.getItem(ACCESS_TOKEN_KEY);
+            if (accessToken) {
+                xhr.setRequestHeader("Authorization", `Bearer ${accessToken}`);
+            }
+        }
+    });
+
     function list(){
         $.ajax({
             url: "/api/user/list",
@@ -39,8 +51,6 @@ list
             }
         });
     }
-    /*
-    */
 </script>
 
 </body>

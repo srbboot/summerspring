@@ -18,11 +18,10 @@ public class NoticeDto {
     public static class CreateReqDto extends DefaultDto.CreateReqDto {
         private String title;
         private String content;
-        private Long authorId;
 
-        public Notice toEntity() {
-            return Notice.of(title, content, authorId);
-        }
+//        public Notice toEntity() {
+//            return Notice.of(title, content);
+//        }
     }
 
     @AllArgsConstructor
@@ -62,7 +61,7 @@ public class NoticeDto {
         Long reqUserId;
         Boolean isAdmin;
 
-        public Notice toEntity() {return Notice.of(getTitle(), getContent(), getAuthorId());}
+        public Notice toEntity() {return Notice.of(getTitle(), getContent(), reqUserId);}
     }
     @NoArgsConstructor @AllArgsConstructor @SuperBuilder @Getter @Setter
     public static class UpdateServDto extends NoticeDto.UpdateReqDto {

@@ -23,7 +23,7 @@ public class NoticeServiceImpl implements NoticeService {
     }
 
     @Override
-    public DefaultDto.CreateResDto create(NoticeDto.CreateReqDto param) {
+    public DefaultDto.CreateResDto create(NoticeDto.CreateServDto param) {
         return noticeRepository.save(param.toEntity()).toCreateResDto();
     }
 

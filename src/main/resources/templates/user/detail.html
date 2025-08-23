@@ -10,7 +10,7 @@ detail
 
 <input type="text" id="detail_user_id" readonly/>
 <input type="text" id="detail_user_name" />
-<input type="text" id="detail_user_userId" readonly />
+<input type="text" id="detail_user_username" readonly /> <!-- userId -> username으로 변경 -->
 <input type="text" id="detail_user_password" />
 
 <button onclick="update_user()">
@@ -21,7 +21,9 @@ detail
 </button>
 
 <script>
-    //url에서 id값 추출해오기!
+    const ACCESS_TOKEN_KEY = "accessToken";
+
+    // url에서 id값 추출해오기!
     let temp_url = window.location.href;
     let split_temp_url = temp_url.split('/');
     let final_id = split_temp_url[split_temp_url.length - 1];
@@ -34,20 +36,26 @@ detail
         detail_user();
     });
 
+    // 모든 AJAX 요청에 토큰을 자동으로 추가하는 설정
+    $.ajaxSetup({
+        beforeSend: function (xhr) {
+            const accessToken = sessionStorage.getItem(ACCESS_TOKEN_KEY);
+            if (accessToken) {
+                xhr.setRequestHeader("Authorization", `Bearer ${accessToken}`);
+            }
+        }
+    });
+
     function detail_user(){
         $.ajax({
-            url: "/api/user/detail",
+            url: "/api/user/" + final_id,
             type: "GET",
-            contentType : 'application/json; charset=utf-8',
-            data: {
-                id : final_id
-            },
             cache: false,
             success: (obj_data, status, xhr)=>{
                 alert(JSON.stringify(obj_data));
                 $("#detail_user_id").val(obj_data["id"]);
                 $("#detail_user_name").val(obj_data["name"]);
-                $("#detail_user_userId").val(obj_data["userId"]);
+                $("#detail_user_username").val(obj_data["username"]); // userId -> username으로 변경
                 $("#detail_user_password").val(obj_data["password"]);
             },
             error: (obj_data, status, xhr)=>{

@@ -1,10 +1,14 @@
 package com.thc.summerspring.service.impl;
 
+import com.thc.summerspring.domain.RoleType;
 import com.thc.summerspring.domain.User;
+import com.thc.summerspring.domain.UserRoleType;
 import com.thc.summerspring.dto.DefaultDto;
 import com.thc.summerspring.dto.UserDto;
 import com.thc.summerspring.mapper.UserMapper;
+import com.thc.summerspring.repository.RoleTypeRepository;
 import com.thc.summerspring.repository.UserRepository;
+import com.thc.summerspring.repository.UserRoleTypeRepository;
 import com.thc.summerspring.service.UserService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -19,11 +23,15 @@ public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
+    private final RoleTypeRepository roleTypeRepository;
+    private final UserRoleTypeRepository userRoleTypeRepository;
 
-    public UserServiceImpl(UserRepository userRepository, UserMapper userMapper, BCryptPasswordEncoder bCryptPasswordEncoder) {
+    public UserServiceImpl(UserRepository userRepository, UserMapper userMapper, BCryptPasswordEncoder bCryptPasswordEncoder, RoleTypeRepository roleTypeRepository, UserRoleTypeRepository userRoleTypeRepository) {
         this.userRepository = userRepository;
         this.userMapper = userMapper;
         this.bCryptPasswordEncoder = bCryptPasswordEncoder;
+        this.roleTypeRepository = roleTypeRepository;
+        this.userRoleTypeRepository = userRoleTypeRepository;
     }
 
 //    @Override
@@ -33,10 +41,10 @@ public class UserServiceImpl implements UserService {
 
 
     @Override
-    public UserDto.CreateResDto create(UserDto.CreateReqDto param) {
+    public UserDto.CreateResDto create(UserDto.CreateServDto param) {
 //        if(!param.getIsAdmin()){ throw new NoPermissionException("no auth"); }
 
-        User user = userRepository.findByUsername(param.getName());
+        User user = userRepository.findByUsername(param.getUsername());
         if(user != null){
             //아이디가 중복이라는 뜻!
             //throw new RuntimeException("id duplicated");
@@ -46,17 +54,17 @@ public class UserServiceImpl implements UserService {
 
         User newUser = userRepository.save(param.toEntity());
 
-//        //권한은 그냥 ROLE_USER 로 강제 저장함!(임시코드)
-//        RoleType roleType = roleTypeRepository.findByTypeName("ROLE_USER");
-//        if(roleType == null){
-//            roleType = new RoleType();
-//            roleType.setId("user");
-//            roleType.setTypeName("ROLE_USER");
-//            roleTypeRepository.save(roleType);
-//        }
-//
-//        UserRoleType userRoleType = UserRoleType.of(newUser, roleType);
-//        userRoleTypeRepository.save(userRoleType);
+        //권한은 그냥 ROLE_USER 로 강제 저장함!(임시코드)
+        RoleType roleType = roleTypeRepository.findByTypeName("ROLE_USER");
+        if(roleType == null){
+            roleType = new RoleType();
+            roleType.setId("user");
+            roleType.setTypeName("ROLE_USER");
+            roleTypeRepository.save(roleType);
+        }
+
+        UserRoleType userRoleType = UserRoleType.of(newUser, roleType);
+        userRoleTypeRepository.save(userRoleType);
 
         return newUser.toCreateResDto();
     }

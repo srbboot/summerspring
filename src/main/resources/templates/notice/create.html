@@ -21,14 +21,24 @@ create
     저장
 </button>
 
-<input type="hidden" id="create_notice_authorId" />
-
 <script>
-    // 페이지 로드 시 URL 에서 userId 추출
-    const params = new URLSearchParams(window.location.search);
-    let authorId = params.get('userId');
-    if(!authorId) authorId = 0;
-    document.getElementById('create_notice_authorId').value = authorId;
+    // 이전에 있던 authorId를 다루는 코드는 모두 제거합니다.
+
+    // 모든 AJAX 요청에 JWT 토큰을 자동으로 추가하는 설정
+    $.ajaxSetup({
+        beforeSend: function (xhr) {
+            const accessToken = sessionStorage.getItem("accessToken");
+            if (accessToken) {
+                xhr.setRequestHeader("Authorization", `Bearer ${accessToken}`);
+            }
+        },
+        error: function(xhr, status, error) {
+            if (xhr.status === 401) {
+                alert("인증이 만료되었습니다. 다시 로그인해주세요.");
+                window.location.href = '/user/login';
+            }
+        }
+    });
 
     function create_notice(){
         $.ajax({
@@ -38,11 +48,12 @@ create
             data: JSON.stringify({
                 title : $("#create_notice_title").val()
                 ,content : $("#create_notice_content").val()
-                ,authorId : $('#create_notice_authorId').val()
+                // authorId는 이제 프론트에서 보내지 않습니다.
             }),
             cache: false,
             success: (obj_data, status, xhr)=>{
                 alert(JSON.stringify(obj_data));
+                window.location.href = '/'; // 생성 후 메인 페이지로 이동
             },
             error: (obj_data, status, xhr)=>{
                 alert("error!!");
@@ -50,10 +61,7 @@ create
             }
         });
     }
-    /*
-    */
 </script>
-
 
 </body>
 </html>

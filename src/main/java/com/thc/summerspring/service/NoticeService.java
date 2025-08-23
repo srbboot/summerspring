@@ -8,7 +8,7 @@ import java.util.List;
 
 @Service
 public interface NoticeService {
-    DefaultDto.CreateResDto create(NoticeDto.CreateReqDto param);
+    DefaultDto.CreateResDto create(NoticeDto.CreateServDto param);
     List<NoticeDto.DetailResDto> list(NoticeDto.ListReqDto param);
     NoticeDto.DetailResDto detail(Long id);
     void update(NoticeDto.UpdateReqDto param);

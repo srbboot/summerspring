@@ -8,7 +8,7 @@ import java.util.List;
 
 @Service
 public interface UserService {
-    UserDto.CreateResDto create(UserDto.CreateReqDto param);
+    UserDto.CreateResDto create(UserDto.CreateServDto param);
     List<UserDto.DetailResDto> list(UserDto.ListReqDto param);
     UserDto.DetailResDto detail(Long id);
     void update(UserDto.UpdateReqDto param);

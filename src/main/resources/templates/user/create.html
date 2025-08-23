@@ -14,7 +14,7 @@ create
 이름
 <input type="text" id="create_user_name" />
 아이디
-<input type="text" id="create_user_userId" />
+<input type="text" id="create_user_username" /> <!-- userId -> username으로 변경 -->
 비밀번호
 <input type="password" id="create_user_password" />
 
@@ -25,17 +25,18 @@ create
 <script>
     function create_user(){
         $.ajax({
-            url: "/api/user",
+            url: "/api/user/signup", // signup API 호출
             type: "POST",
             contentType : 'application/json; charset=utf-8',
             data: JSON.stringify({
                 name : $("#create_user_name").val()
-                ,userId : $("#create_user_userId").val()
+                ,username : $("#create_user_username").val() // userId -> username으로 변경
                 ,password : $("#create_user_password").val()
             }),
             cache: false,
             success: (obj_data, status, xhr)=>{
                 alert(JSON.stringify(obj_data));
+                window.location.href = '';
             },
             error: (obj_data, status, xhr)=>{
                 alert("error!!");
@@ -43,8 +44,6 @@ create
             }
         });
     }
-    /*
-    */
 </script>
 
 

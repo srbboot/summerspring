@@ -53,7 +53,8 @@ public class SecurityConfig {
                 .httpBasic(AbstractHttpConfigurer::disable) // HTTP Basic 인증 비활성화
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/user/login", "/api/user/signup", "/api/auth").permitAll() // 로그인, 회원가입, 토큰 갱신 경로는 모두 허용
-                        .anyRequest().authenticated() // 그 외 모든 요청은 인증 필요
+                        // .anyRequest().authenticated() // 그 외 모든 요청은 인증 필요
+                        .anyRequest().permitAll()
                 )
                 .addFilter(corsFilterConfiguration.corsFilter()) // CORS 필터 추가
                 .apply(new CustomDsl()); // 커스텀 DSL 적용))

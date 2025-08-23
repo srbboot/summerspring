@@ -17,9 +17,9 @@ public class UserDto {
         private String username;
         private String password;
 
-        public User toEntity() {
-            return User.of(name, username, password);
-        }
+//        public User toEntity() {
+//            return User.of(name, username, password);
+//        }
     }
 
     @NoArgsConstructor @AllArgsConstructor @Builder
